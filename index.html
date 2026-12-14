@@ -486,19 +486,231 @@
     const STORAGE_KEY = "vip_content_blocks_v1";
 
     // === DADOS INICIAIS (PODE EDITAR AQUI OU PELO PAINEL NO ECRÃ) ===
-    const DEFAULT_BIG = {
-      id: 1,
-      name: "ALL CONTENT",
-      price: "$ 250",
-      mediaUrl: ""
-    };
+   const DEFAULT_BIG = {
+  "id": 1,
+  "name": "ALL CONTENT FOLDER",
+  "price": "$ 200",
+  "mediaUrl": ""
+};
 
-    const DEFAULT_SMALL = Array.from({ length: 36 }, (_, idx) => ({
-      id: idx + 2,
-      name: `Pasta ${idx + 1}`,
-      price: "$ 15",
-      mediaUrl: ""
-    }));
+const DEFAULT_SMALL = [
+  {
+    "id": 2,
+    "name": "ANXIOUS PANDA/OMEGLE FOLDER",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 3,
+    "name": "MONKEYAPP FOLDER",
+    "price": "$ 30",
+    "mediaUrl": ""
+  },
+  {
+    "id": 4,
+    "name": "TEENAGER (GROUP)",
+    "price": "$ 100",
+    "mediaUrl": ""
+  },
+  {
+    "id": 5,
+    "name": "❤️HighSchool thots❤️ FOLDER",
+    "price": "$30",
+    "mediaUrl": ""
+  },
+  {
+    "id": 6,
+    "name": "❤️ AMELIA.BONDE❤️ FOLDER",
+    "price": "$20",
+    "mediaUrl": ""
+  },
+  {
+    "id": 7,
+    "name": "❤️Invaka folder 📂",
+    "price": "$ 30",
+    "mediaUrl": ""
+  },
+  {
+    "id": 8,
+    "name": "✅Lizzy FOLDER ❤️",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 9,
+    "name": "❤️Desiree Garcia❤️ FOLDER",
+    "price": "$30",
+    "mediaUrl": ""
+  },
+  {
+    "id": 10,
+    "name": "White teens FOLDER",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 11,
+    "name": "Black teens FOLDER",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 12,
+    "name": "‼️ENGLISH TEENS 😈 FOLDER",
+    "price": "$35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 13,
+    "name": "❤️Latina T33ns❤️ FOLDER",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 14,
+    "name": "❤️POSI LEAK❤️",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 15,
+    "name": "‼️SNAPGOD FOLDER📁",
+    "price": "$ 60",
+    "mediaUrl": ""
+  },
+  {
+    "id": 16,
+    "name": "❤️ Baby Ashle 📂 FOLDER",
+    "price": "$ 30",
+    "mediaUrl": ""
+  },
+  {
+    "id": 17,
+    "name": "❤️Darkzadie leaks ❤️ FOLDER",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 18,
+    "name": "❤️BLACKMAIL FOLDER📁",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 19,
+    "name": "🔥GAY FOLDER🔥",
+    "price": "$ 40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 20,
+    "name": "❤️ C🅿️ Blowdjob 📂",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 21,
+    "name": "❤️ C🅿️ 1📂 FOLDER",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 22,
+    "name": "❤️ C🅿️ 2📂",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 23,
+    "name": "❤️ C🅿️ 3📂",
+    "price": "$ 40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 24,
+    "name": "❤️ C🅿️ 4📂",
+    "price": "$ 40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 25,
+    "name": "❤️ C🅿️ 5📂",
+    "price": "$ 40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 26,
+    "name": "❤️ Premium C🅿️ 📂",
+    "price": "$ 60",
+    "mediaUrl": ""
+  },
+  {
+    "id": 27,
+    "name": "❤️All C🅿️ Folders 📁",
+    "price": "$ 150",
+    "mediaUrl": ""
+  },
+  {
+    "id": 28,
+    "name": "Mom and Son Folder 📂",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 29,
+    "name": "Dad And Daughter 📂",
+    "price": "$ 50",
+    "mediaUrl": ""
+  },
+  {
+    "id": 30,
+    "name": "Brother and sister FOLDER",
+    "price": "$40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 31,
+    "name": "❤️All Incest c🅿️  📁",
+    "price": "$ 80",
+    "mediaUrl": ""
+  },
+  {
+    "id": 32,
+    "name": "‼️Izzy (BM) Folder‼️",
+    "price": "$ 35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 33,
+    "name": "✅Rape folder",
+    "price": "$ 50",
+    "mediaUrl": ""
+  },
+  {
+    "id": 34,
+    "name": "🔞VIP GROUP🔞",
+    "price": "$ 80",
+    "mediaUrl": ""
+  },
+  {
+    "id": 35,
+    "name": "ROSE 😍 FOLDER",
+    "price": "$35",
+    "mediaUrl": ""
+  },
+  {
+    "id": 36,
+    "name": "🗂️PYT BLACK TEENS🗂️",
+    "price": "$ 40",
+    "mediaUrl": ""
+  },
+  {
+    "id": 37,
+    "name": "🗂️SAVANNAH🗂️",
+    "price": "$ 35",
+    "mediaUrl": ""
+  }
+];
 
     function loadState() {
       try {
