@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP CONTENT</title>
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --box: #14141c;
+      --panel: #181824;
+      --border: #262636;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --btn-gray: #222230;
+      --btn-gray-hover: #2e2e40;
+      --gold: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --ok: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #1c1c26;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search {
+      background: #171722;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      width: 145px;
+      outline: none;
+    }
+
+    .toggle-editor-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    /* PAINEL DE EDIÇÃO RÁPIDA */
+    .editor-panel {
+      background: var(--panel);
+      border: 1px solid #3c2c66;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .editor-panel.hidden {
+      display: none;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .editor-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .editor-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: #d1d5db;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      background: #101018;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .editor-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-save {
+      background: var(--ok);
+      color: #062016;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-export {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: var(--btn-gray);
+      color: #e5e7eb;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #34d399;
+      min-height: 18px;
+    }
+
+    /* QUADRO GRANDE NO TOPO */
+    .big-frame {
+      background: var(--box);
+      border: 1px solid #3c2c66;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .frame-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .frame-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .frame-price {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .video-area {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #09090d;
+      border: 1px solid #232332;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-area video,
+    .video-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-media {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* DOIS BOTÕES: ESQUERDA = PREVIEW | DIREITA = BUY NOW */
+    .two-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-preview {
+      background: var(--btn-gray);
+      color: #fff;
+      border: 1px solid #343448;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preview:hover {
+      background: var(--btn-gray-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-hover);
+    }
+
+    /* LINHAS COM 3 QUADROS PEQUENOS */
+    .row-of-three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .row-of-three {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .small-frame {
+      background: var(--box);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .small-frame .frame-title {
+      font-size: 0.98rem;
+    }
+
+    .small-frame .frame-price {
+      font-size: 0.88rem;
+      padding: 3px 8px;
+    }
+
+    .small-frame .video-area {
+      aspect-ratio: 16 / 10;
+      margin-bottom: 10px;
+    }
+
+    .small-frame .btn-preview,
+    .small-frame .btn-buy {
+      padding: 8px 6px;
+      font-size: 0.78rem;
+    }
+
+    /* MODAL DE PREVIEW */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #14141c;
+      border: 1px solid #2e2e40;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-close {
+      background: #242434;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      margin-bottom: 14px;
+    }
+
+    .modal-body video,
+    .modal-body img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #09090d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">VIP <span>CONTENT</span></div>
+    <div class="header-actions">
+      <input type="text" id="searchInput" class="search" placeholder="Search..." />
+      <button type="button" class="toggle-editor-btn" id="toggleEditorBtn">Edit</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- EDITOR POR PASTA (COMEÇA NA PASTA 1) -->
+    <section class="editor-panel" id="editorPanel">
+      <div class="editor-top">
+        <div>
+          <div class="editor-title">Editor de Pastas</div>
+          <div class="editor-hint">Escolha a pasta, digite o nome e o preço ao lado, e coloque o vídeo.</div>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="folderSelect">Escolher Pasta / Bloco</label>
+          <select id="folderSelect"></select>
+        </div>
+        <div class="field">
+          <label for="videoFileInput">Testar Vídeo do Dispositivo (opcional)</label>
+          <input type="file" id="videoFileInput" accept="video/*" />
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="nameInput">Nome da Pasta</label>
+          <input type="text" id="nameInput" placeholder="Ex: Pasta 1" />
+        </div>
+        <div class="field">
+          <label for="priceInput">Preço (Manual)</label>
+          <input type="text" id="priceInput" placeholder="Ex: $ 25" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="videoUrlInput">Link do Vídeo (.mp4) ou Nome do Ficheiro no GitHub (ex: video1.mp4)</label>
+        <input type="text" id="videoUrlInput" placeholder="Ex: video1.mp4 ou https://..." />
+      </div>
+
+      <div class="editor-btns">
+        <button type="button" class="btn-save" id="saveFolderBtn">Salvar Pasta</button>
+        <button type="button" class="btn-export" id="copyCodeBtn">Copiar Código p/ GitHub</button>
+        <button type="button" class="btn-reset" id="resetDataBtn">Resetar Padrão</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <div id="bigFrameSlot"></div>
+    <div id="threeRowsSlot"></div>
+  </main>
+
+  <div class="modal" id="previewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modalTitle">Preview</strong>
+        <button type="button" class="modal-close" id="closeModal">Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="two-btns">
+        <button type="button" class="btn-preview" id="backBtn">Back</button>
+        <a id="modalBuyLink" href="#" target="_blank" rel="noopener" class="btn-buy">Buy Now</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_USER = "GOATxxSELLER";
+    const STORAGE_KEY = "vip_content_blocks_v1";
+
+    // === DADOS INICIAIS (PODE EDITAR AQUI OU PELO PAINEL NO ECRÃ) ===
+    const DEFAULT_BIG = {
+      id: 1,
+      name: "ALL CONTENT",
+      price: "$ 250",
+      mediaUrl: ""
+    };
+
+    const DEFAULT_SMALL = Array.from({ length: 36 }, (_, idx) => ({
+      id: idx + 2,
+      name: `Pasta ${idx + 1}`,
+      price: "$ 15",
+      mediaUrl: ""
+    }));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            big: { ...DEFAULT_BIG },
+            small: DEFAULT_SMALL.map(x => ({ ...x }))
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          big: parsed.big || { ...DEFAULT_BIG },
+          small: Array.isArray(parsed.small) && parsed.small.length === 36
+            ? parsed.small
+            : DEFAULT_SMALL.map(x => ({ ...x }))
+        };
+      } catch (e) {
+        return {
+          big: { ...DEFAULT_BIG },
+          small: DEFAULT_SMALL.map(x => ({ ...x }))
+        };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora erro de quota se um vídeo local for grande
+      }
+    }
+
+    function getAllItems() {
+      return [state.big, ...state.small];
+    }
+
+    function tgLink(block) {
+      const msg = `Hi! I liked "${block.name}" (${block.price}). What are the payment methods?`;
+      return `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function mediaHtml(block) {
+      if (!block.mediaUrl) {
+        return `<div class="no-media">Preview Video<br/>(add video link or file)</div>`;
+      }
+      return `<video src="${block.mediaUrl}" controls muted playsinline></video>`;
+    }
+
+    function cardHtml(block, isBig = false) {
+      return `
+        <div class="${isBig ? "big-frame" : "small-frame"}" data-filter="${(block.name + " " + block.price).toLowerCase()}">
+          <div class="frame-header">
+            <div class="frame-title">${block.name}</div>
+            <div class="frame-price">${block.price}</div>
+          </div>
+          <div class="video-area">${mediaHtml(block)}</div>
+          <div class="two-btns">
+            <button type="button" class="btn-preview" onclick="openModal(${block.id})">Preview</button>
+            <a href="${tgLink(block)}" target="_blank" rel="noopener" class="btn-buy">Buy Now</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage() {
+      document.getElementById("bigFrameSlot").innerHTML = cardHtml(state.big, true);
+
+      let rows = "";
+      for (let i = 0; i < state.small.length; i += 3) {
+        const group = state.small.slice(i, i + 3);
+        rows += `<div class="row-of-three">${group.map(b => cardHtml(b, false)).join("")}</div>`;
+      }
+      document.getElementById("threeRowsSlot").innerHTML = rows;
+    }
+
+    // === EDITOR POR PASTA (INICIA NA PASTA 1 -> id: 2) ===
+    const folderSelect = document.getElementById("folderSelect");
+    const nameInput = document.getElementById("nameInput");
+    const priceInput = document.getElementById("priceInput");
+    const videoUrlInput = document.getElementById("videoUrlInput");
+    const videoFileInput = document.getElementById("videoFileInput");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function populateSelect() {
+      const items = getAllItems();
+      folderSelect.innerHTML = items
+        .map(item => `<option value="${item.id}">${item.id === 1 ? "Topo — " + item.name : item.name}</option>`)
+        .join("");
+      folderSelect.value = "2";
+      fillEditorFromSelected();
+    }
+
+    function findItemById(id) {
+      const numId = Number(id);
+      if (state.big.id === numId) return state.big;
+      return state.small.find(x => x.id === numId) || null;
+    }
+
+    function fillEditorFromSelected() {
+      const item = findItemById(folderSelect.value);
+      if (!item) return;
+      nameInput.value = item.name;
+      priceInput.value = item.price;
+      videoUrlInput.value = item.mediaUrl.startsWith("blob:") ? "" : item.mediaUrl;
+      videoFileInput.value = "";
+    }
+
+    folderSelect.addEventListener("change", fillEditorFromSelected);
+
+    videoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const item = findItemById(folderSelect.value);
+      if (item) {
+        item.mediaUrl = blobUrl;
+        saveState();
+        renderPage();
+        statusMsg.textContent = `Vídeo local carregado para "${item.name}". (Para publicar no GitHub, envie o ficheiro ao repo e coloque o nome dele no campo acima.)`;
+      }
+    });
+
+    document.getElementById("saveFolderBtn").addEventListener("click", () => {
+      const item = findItemById(folderSelect.value);
+      if (!item) return;
+
+      item.name = nameInput.value.trim() || item.name;
+      item.price = priceInput.value.trim() || item.price;
+
+      const typedUrl = videoUrlInput.value.trim();
+      if (typedUrl) {
+        item.mediaUrl = typedUrl;
+      }
+
+      saveState();
+      renderPage();
+
+      const opt = folderSelect.querySelector(`option[value="${item.id}"]`);
+      if (opt) opt.textContent = item.id === 1 ? `Topo — ${item.name}` : item.name;
+
+      statusMsg.textContent = `Salvo: "${item.name}" — ${item.price}`;
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", () => {
+      const cleanBig = { ...state.big, mediaUrl: state.big.mediaUrl.startsWith("blob:") ? "" : state.big.mediaUrl };
+      const cleanSmall = state.small.map(x => ({
+        ...x,
+        mediaUrl: x.mediaUrl.startsWith("blob:") ? "" : x.mediaUrl
+      }));
+
+      const snippet =
+`const DEFAULT_BIG = ${JSON.stringify(cleanBig, null, 2)};
+
+const DEFAULT_SMALL = ${JSON.stringify(cleanSmall, null, 2)};`;
+
+      navigator.clipboard.writeText(snippet).then(() => {
+        statusMsg.textContent = "Bloco de dados copiado! Cole no lugar de DEFAULT_BIG e DEFAULT_SMALL no index.html do GitHub.";
+      }).catch(() => {
+        statusMsg.textContent = "Não foi possível copiar automaticamente. Você pode editar direto no código do GitHub.";
+      });
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        big: { ...DEFAULT_BIG },
+        small: DEFAULT_SMALL.map(x => ({ ...x }))
+      };
+      populateSelect();
+      renderPage();
+      statusMsg.textContent = "Dados resetados para o padrão.";
+    });
+
+    document.getElementById("toggleEditorBtn").addEventListener("click", () => {
+      document.getElementById("editorPanel").classList.toggle("hidden");
+    });
+
+    // === MODAL DE PREVIEW ===
+    const modal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalBuyLink = document.getElementById("modalBuyLink");
+
+    window.openModal = function(id) {
+      const block = findItemById(id);
+      if (!block) return;
+
+      modalTitle.textContent = `${block.name} — ${block.price}`;
+      modalBuyLink.href = tgLink(block);
+
+      if (!block.mediaUrl) {
+        modalBody.innerHTML = `<div class="no-media">No preview video set yet for <strong>${block.name}</strong>.</div>`;
+      } else {
+        modalBody.innerHTML = `<video src="${block.mediaUrl}" controls autoplay playsinline></video>`;
+      }
+
+      modal.classList.add("open");
+    };
+
+    function hideModal() {
+      modal.classList.remove("open");
+      modalBody.innerHTML = "";
+    }
+
+    document.getElementById("closeModal").addEventListener("click", hideModal);
+    document.getElementById("backBtn").addEventListener("click", hideModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) hideModal();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll("[data-filter]").forEach(el => {
+        el.style.display = el.getAttribute("data-filter").includes(q) ? "" : "none";
+      });
+    });
+
+    populateSelect();
+    renderPage();
+  </script>
+</body>
+</html>
